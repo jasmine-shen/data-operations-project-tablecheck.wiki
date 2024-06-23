@@ -36,8 +36,14 @@ Michael; Michael
 ## [Dashboard Presentation](https://public.tableau.com/app/profile/jasmine.shen/viz/dataoperationsproject/Summary?publish=yes)
 The dashboard is composed of 3 tabs:
 * Summary page: This tab gives an high level overview of the dashboard: customer visits view and dish sales view; answers to the dashboard questions.
-* Customer visits: This tab provides a more detailed view of customer and visits related questions
+<img width="1512" alt="tableau-v1" src="https://github.com/jasmine-shen/data-operations-project-tablecheck/assets/173486330/aca71473-0723-413c-89ce-286bb5d9ed11">
+
+
+* Customer visits: This tab provides a more detailed view of customer and visits related questions.
+<img width="1512" alt="tableau-v2" src="https://github.com/jasmine-shen/data-operations-project-tablecheck/assets/173486330/d9f373d1-c043-4795-8273-4f7252bc7b3f">
+
 * Dish sales: This tab provides a more detailed view of revenue, dish popularity and dish profitability related questions.
+<img width="1512" alt="tableau-v3" src="https://github.com/jasmine-shen/data-operations-project-tablecheck/assets/173486330/207305f1-a2d3-480f-a550-0ca51ae4e96a">
 
 ## Approach Explained in Details
 ### Understanding the sample data 
@@ -124,7 +130,11 @@ create schema github
 comment='this schema contains data from github under tablecheck_db';
 show schemas;
 ```
+<img width="1429" alt="SF_create_db_and_schema" src="https://github.com/jasmine-shen/data-operations-project-tablecheck/assets/173486330/e081c969-8034-483b-a045-236d6e71591e">
+
 2. Manually loading the data into the above database & schema 
+<img width="1246" alt="SF_load_data1" src="https://github.com/jasmine-shen/data-operations-project-tablecheck/assets/173486330/25d572e3-7e12-41d2-b2f6-dc060c7ae918">
+<img width="1252" alt="SF_load_data2" src="https://github.com/jasmine-shen/data-operations-project-tablecheck/assets/173486330/130bd8bf-6e55-4aed-8c8c-feeaac5dc00d">
 
 ### Data transformation
 Some of the dashboard questions (eg. total revenue and dish profitability) could not be answered due to missing attribute/field Menu price. In order to create a better dashboarding experience, I decided to add some logical dummy data into the existing table (data.csv file) and save it as another table named "data_incl_menu_price".
@@ -169,10 +179,13 @@ def main(session: snowpark.Session):
     # Return value will appear in the Results tab.
     return dataframe 
 ```
+<img width="1421" alt="SF_add_menu_price_column" src="https://github.com/jasmine-shen/data-operations-project-tablecheck/assets/173486330/d4ce691f-610d-4e37-9b32-1a0039362c33">
+
 ### Connect data to BI tool with customized SQL query
 As mentioned earlier, eventually I decided to opt for better visualization instead of ease of implementation - therefore, Tableau was chosen. So we need to connect snowflake data to Tableau. Despite that 150k rows is not much data to Tableau, I still chose to connect Tableau with 2 customized SQL queries for 2 reasons:
 * Lighter: 136 rows for dish sales table, and 2.8k rows for customer visit table.
 &nbsp;
+<img width="1511" alt="tableau_connect_to_data" src="https://github.com/jasmine-shen/data-operations-project-tablecheck/assets/173486330/9d28441a-b0b9-4ea8-a2d4-0c65b0bd0759">
 
 dish_sales table:
 ```SQL
@@ -182,6 +195,7 @@ FROM
 tablecheck_db.github.data_incl_menu_price
 GROUP BY restaurant_names,food_names
 ```
+
 customer_visit table:
 ```SQL
 SELECT
@@ -201,7 +215,8 @@ Nothing special and not too much effort needed in this part - basic visualizatio
 * Dynamic TopN filters
 
 ### Publish dashboard to public
-Once the dashboard is done, I published the Tableau workbook to Tableau Public - where users can publicly share data visualizations. In case some other candidate are doing the same assignment - I turned off the "Show Viz on Profile" button, which means access will only be granted with the dashboard url.
+Once the dashboard is done, I published the Tableau workbook to Tableau Public - where users can publicly share data visualizations. In case some other candidate are doing the same assignment - I turned off the "Show Viz on Profile" button, which means access will only be granted with the dashoard ur.
+<img width="423" alt="Screenshot 2024-06-24 at 05 01 52" src="https://github.com/jasmine-shen/data-operations-project-tablecheck/assets/173486330/da8b8067-21c8-40c3-8109-e8bd94aeac48">
 
 # Additional Question1
 ### How would you build this differently if the data was being streamed from Kafka?
@@ -223,3 +238,4 @@ Also considering the nature of the Tablecheck data, nature of the business, stan
 3. Standardized ETL process/ dedicated reporting database 
 4. Automated dashboard testing process
 5. Personal improvement: documentation automation. 
+
