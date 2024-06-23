@@ -14,11 +14,16 @@
 
 # Dashboarding (view Tableau dashboard)
 ## Summary of dashboard questions
-- [ ]  How many customers visited the "Restaurant at the end of the universe"? 689 
-- [ ]  How much money did the "Restaurant at the end of the universe" make? 
+<pre>
+[ ]  How many customers visited the "Restaurant at the end of the universe"? 689 
+<pre>
+[ ]  How much money did the "Restaurant at the end of the universe" make? 
+<pre>
 _Notice: This question could not be answered due to the missing value of menu_price in the given data.csv file. However, in order to create a complete dashboarding experience, test value of menu price has been added to the data.csv as an additional column (menu_price). So that total could be calculated by the sum of menu price._
+<pre>
 647k
-- [ ]  What was the most popular dish at each restaurant?
-- [ ]  What was the most profitable dish at each restaurant?
-- [ ]  Who visited each store the most, and who visited the most stores?
+<pre>
+[ ]  What was the most popular dish at each restaurant?
+[ ]  What was the most profitable dish at each restaurant?
+[ ]  Who visited each store the most, and who visited the most stores?
 
